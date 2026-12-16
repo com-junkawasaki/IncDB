@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-inc-db-v1",
+  "ontologyApiName": "comJunkawasakiIncDb",
+  "ontologySha256": "9b58e2411773b89a0677db73343a0943842aff0e4d86edd38fcb2fc7beea13bd",
+  "ontologyMetadataSha256": "ca3069f9c34eedae2f0f196c52590c60ee46a45ddd7d327fde3fdd854cc1c2f2",
+  "sdkTreeSha256": "b499aede351e50354f2f519ddf25c952ebe7abe58c6c3daa456ee7b50c4fbf08",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5ce7b0db771f6b86c194d0c762d6f30d19657fc0cb5ba78beffd611e8b2865b9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "50c622921e8c702d8886e7890d912c47bd9d8f6d56456890a4aff70100d8ce16"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d0cc31230b8d8c4a6f531bb0e933ab53621e9042a089834aaa3c6e917c314893"
+    },
+    {
+      "path": "sdk/ontology/actions/checkAxiomCompliance.ts",
+      "sha256": "4e46a1d5bea000c288b2761f91f017e3a6798d07005af0001a485b4e547ab14a"
+    },
+    {
+      "path": "sdk/ontology/actions/commitEventStream.ts",
+      "sha256": "4b9b1a9b0e02a7567a50c7bf0d740606483fd19e7eb99c308a0e1c6f35df09c8"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateDatalogPattern.ts",
+      "sha256": "df8bf4d24d1dd95d741045387fe1b98f5ce710d64811276c3d43e8cb39b44b73"
+    },
+    {
+      "path": "sdk/ontology/actions/indexVectorEmbedding.ts",
+      "sha256": "d77b54ad207888d1f586f621b873e76bf629c86203b63a0501c0dd91071e0a87"
+    },
+    {
+      "path": "sdk/ontology/actions/recordNewIncidence.ts",
+      "sha256": "5336c846f0f908b796f5f71aa24ea48c1eddce7e6fa0af2db7a0cd1c8a5a5a1d"
+    },
+    {
+      "path": "sdk/ontology/actions/snapshotWorldGraph.ts",
+      "sha256": "c3bdc0a89927ba0a70057384d18359d05e78b959ec7f8e3889b2664170b3b6c3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "489b6ceb20161e75bdf5680888320ea21c534b873f9cc9015414805ba5fc01d2"
+    },
+    {
+      "path": "sdk/ontology/objects/DatalogPattern.ts",
+      "sha256": "1bc0c30a3e2551b9034ddb8a08178c14a113832e5ca867e057afcbd6557ceea0"
+    },
+    {
+      "path": "sdk/ontology/objects/EventRecord.ts",
+      "sha256": "5387c2664573258741c34bb5675a5cca2711fb9e644b39a598b1c48e3e2ddc13"
+    },
+    {
+      "path": "sdk/ontology/objects/Incidence.ts",
+      "sha256": "de9b64cc1511d5860e773286fb472645487463380153e83ac6fc3f7fbccd3974"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "f9c497c20b752a03cfc338890e96a64d8a8bfc3707e027f6d1c39741961cc7d3"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0e32021cffd880ab14542c0c22e7b8a4ad5470638a3f84188504539992f3c15e"
+    },
+    {
+      "path": "sdk/ontology/objects/TypeAxiom.ts",
+      "sha256": "7e0c71abc556934c71cf986441fd3b236bdcf67dc283a30a54e455d8679c5cb5"
+    },
+    {
+      "path": "sdk/ontology/objects/VectorEmbedding.ts",
+      "sha256": "0a9581bfcfd535ede202e0983dc979b571c9ed9b186f8ebbdcc223162f57cd0d"
+    },
+    {
+      "path": "sdk/ontology/objects/WorldGraph.ts",
+      "sha256": "2243d5e763b6d666008066aced2f68704b7073700fd91df07825ed376c7cd3b2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

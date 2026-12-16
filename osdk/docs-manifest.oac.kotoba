@@ -1,0 +1,66 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/IncDB
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.incdbincidencegraph.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/IncDB")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 9)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.docker.md")
+    (:md/role :doc)
+    (:md/bytes 1145)
+    (:md/sha256 "bf3a1958d80cc2dc52396ccb2403ae3a3a4c6572ec76c58c9e1ee958e08f7f13"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 2980)
+    (:md/sha256 "5ee74e9b1ff9324005c69bc06f0a4465b389e4fee3bf355788dbc4ae31ac706a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/API.md")
+    (:md/role :doc)
+    (:md/bytes 1711)
+    (:md/sha256 "064ac8fc4f58ce128d23e52e9a89505f14618ff9144aaf9da48c7d73ca7edb1a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/FLYIO_SETUP.md")
+    (:md/role :doc)
+    (:md/bytes 9704)
+    (:md/sha256 "eba3b6f018d019bf1f0f6ee4fbaa6a7337b794e4ce93a1102465f5d4fc2a2b82"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/GRPC.md")
+    (:md/role :doc)
+    (:md/bytes 1027)
+    (:md/sha256 "f7e1f038e235154dd156457155380387332235a558a739bc0c86edf13084d007"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/SUMMARY.md")
+    (:md/role :doc)
+    (:md/bytes 3820)
+    (:md/sha256 "3e6eeeaf0a4409476570503dfea1e4acf5cd95631e1d5788b2e42557b876e526"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/USAGE.md")
+    (:md/role :doc)
+    (:md/bytes 2932)
+    (:md/sha256 "6b9549c1e5fae0bc4b1931a4a8f6173bfc19d51fb2f2351ea1dbb92f19fe5587"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "incdb-web/static/proofs/results.md")
+    (:md/role :doc)
+    (:md/bytes 2767)
+    (:md/sha256 "348aa94d441c499887595580d04357563637a67441523168dddb4b01a4340f34"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "proofs/results.md")
+    (:md/role :doc)
+    (:md/bytes 2767)
+    (:md/sha256 "348aa94d441c499887595580d04357563637a67441523168dddb4b01a4340f34"))
+
+)
