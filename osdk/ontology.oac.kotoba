@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/IncDB
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.incdbincidencegraph.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/IncDB")
+  (:iri-base "https://itonami.cloud/ns/incdb-incidence-graph#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :incdb-incidence-graph/Incidence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/entityId)
+    (:required [:incdb-incidence-graph/entityId :incdb-incidence-graph/sourceRef :incdb-incidence-graph/targetRef :incdb-incidence-graph/patternType :incdb-incidence-graph/coinductive :incdb-incidence-graph/graphId :incdb-incidence-graph/axiomId])
+    (:invariant "Every incidence must have exactly one source reference and one target reference; no orphan incidences are permitted.")
+    (:meaning "Foundational entity that serves as the sole primitive from which all other structures are derived"))
+
+  (class :incdb-incidence-graph/WorldGraph
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/graphId)
+    (:required [:incdb-incidence-graph/graphId :incdb-incidence-graph/totalIncidenceCount :incdb-incidence-graph/bisimulationClassCount :incdb-incidence-graph/lastSnapshotTimestamp :incdb-incidence-graph/isConsistent :incdb-incidence-graph/eventId])
+    (:invariant "A coinductive structure must maintain bisimulation equality across all reachable states; structural divergence is forbidden.")
+    (:meaning "Represents potentially infinite structures that are safely handled through coinduction rather than induction"))
+
+  (class :incdb-incidence-graph/EventRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/eventId)
+    (:required [:incdb-incidence-graph/eventId :incdb-incidence-graph/aggregateId :incdb-incidence-graph/eventSequence :incdb-incidence-graph/eventPayload :incdb-incidence-graph/occurredAt :incdb-incidence-graph/isCommitted])
+    (:invariant "Event sequence numbers must be strictly monotonically increasing within each aggregate; no gaps or duplicates are allowed.")
+    (:meaning "Bounded context that maintains consistency through an append-only event log and projection-based state derivation"))
+
+  (class :incdb-incidence-graph/VectorEmbedding
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/embeddingId)
+    (:required [:incdb-incidence-graph/embeddingId :incdb-incidence-graph/dimensionality :incdb-incidence-graph/similarityScore :incdb-incidence-graph/hnswLevel :incdb-incidence-graph/isCompressed :incdb-incidence-graph/indexedAt :incdb-incidence-graph/entityId])
+    (:invariant "Two incidences are bisimilar if and only if they satisfy the same observable behavior under all pattern evaluations.")
+    (:meaning "Structural equality relation that determines when two world graph states are indistinguishable by observation"))
+
+  (class :incdb-incidence-graph/DatalogPattern
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/patternId)
+    (:required [:incdb-incidence-graph/patternId :incdb-incidence-graph/patternBody :incdb-incidence-graph/patternHead :incdb-incidence-graph/isCoinductive :incdb-incidence-graph/matchCount :incdb-incidence-graph/lastEvaluatedAt :incdb-incidence-graph/entityId])
+    (:invariant "Embedding dimensionality must remain constant across all vectors within a single search space; dimension changes require index rebuild.")
+    (:meaning "High-dimensional metric space where incidences are embedded for semantic similarity and hybrid structural-vector retrieval"))
+
+  (class :incdb-incidence-graph/TypeAxiom
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :incdb-incidence-graph/axiomId)
+    (:required [:incdb-incidence-graph/axiomId :incdb-incidence-graph/axiomCategory :incdb-incidence-graph/axiomStatement :incdb-incidence-graph/isEnforced :incdb-incidence-graph/violationCount :incdb-incidence-graph/lastCheckedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An axiom from the foundation layer that constrains how types, sets, and categories relate to each other. Axioms include internal logic rules, universe constraints, and witness cond"))
+
+  (relation :incdb-incidence-graph/worldGraphContainsIncidence
+    (:from :incdb-incidence-graph/WorldGraph)
+    (:to :incdb-incidence-graph/Incidence)
+    (:foreign-key :incdb-incidence-graph/graphId))
+
+  (relation :incdb-incidence-graph/incidenceParticipatesInPattern
+    (:from :incdb-incidence-graph/Incidence)
+    (:to :incdb-incidence-graph/DatalogPattern)
+    (:foreign-key :incdb-incidence-graph/entityId))
+
+  (relation :incdb-incidence-graph/eventRecordMutatesWorldGraph
+    (:from :incdb-incidence-graph/EventRecord)
+    (:to :incdb-incidence-graph/WorldGraph)
+    (:foreign-key :incdb-incidence-graph/eventId))
+
+  (relation :incdb-incidence-graph/incidenceEmbedsAsVector
+    (:from :incdb-incidence-graph/Incidence)
+    (:to :incdb-incidence-graph/VectorEmbedding)
+    (:foreign-key :incdb-incidence-graph/entityId))
+
+  (relation :incdb-incidence-graph/typeAxiomConstrainsIncidence
+    (:from :incdb-incidence-graph/TypeAxiom)
+    (:to :incdb-incidence-graph/Incidence)
+    (:foreign-key :incdb-incidence-graph/axiomId))
+
+  (cross-relation :incdb-incidence-graph/incdbIncidenceGraphToRepositoryAnchor
+    (:from :incdb-incidence-graph/Incidence)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :incdb-incidence-graph/repositoryAnchorId))
+
+  (cross-relation :incdb-incidence-graph/incdbIncidenceGraphToCanonicalParent
+    (:from :incdb-incidence-graph/Incidence)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :incdb-incidence-graph/canonicalTargetId))
+
+  (action :incdb-incidence-graph/record-new-incidence
+    (:target :incdb-incidence-graph/Incidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new incidence linking a source node to a target node, emitting an event to the event stream and updating the world graph."))
+
+  (action :incdb-incidence-graph/evaluate-datalog-pattern
+    (:target :incdb-incidence-graph/DatalogPattern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a Datalog pattern against the current world graph state, producing matched incidences and updating the match count."))
+
+  (action :incdb-incidence-graph/index-vector-embedding
+    (:target :incdb-incidence-graph/VectorEmbedding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new vector embedding to the HNSW index with optional product quantization compression for approximate nearest-neighbor search."))
+
+  (action :incdb-incidence-graph/commit-event-stream
+    (:target :incdb-incidence-graph/EventRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit a batch of pending events to the persistent event stream, triggering the event-sourced graph builder to apply state transitions."))
+
+  (action :incdb-incidence-graph/check-axiom-compliance
+    (:target :incdb-incidence-graph/TypeAxiom)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate all incidences in the world graph against the specified axiom, incrementing violation count if any constraints are breached."))
+
+  (action :incdb-incidence-graph/snapshot-world-graph
+    (:target :incdb-incidence-graph/WorldGraph)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a consistent point-in-time snapshot of the world graph for rollback or bisimulation comparison."))
+
+)
